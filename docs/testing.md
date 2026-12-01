@@ -50,15 +50,17 @@ go test ./internal/service -run '^$' -fuzz '^FuzzMessageToDocument$' -fuzztime 1
 
 ## Mutation testing
 
-[gremlins](https://github.com/go-gremlins/gremlins) v0.6.0 changes one expression at a time (a `<` to `<=`, a `==` to `!=`, a `+` to `-`) and runs the tests against each mutant. A mutant that no test notices (lived) points at a condition the tests execute but do not check. `mutation.yml` mutates every package weekly and, on a pull request, only the lines the pull request changes. Run it locally with:
+[gomagi](https://github.com/nao1215/gomagi) changes one expression at a time (a `<` to `<=`, a `==` to `!=`, a `+` to `-`) and runs the tests that cover it against each mutant. A mutant that no test notices (lived) points at a condition the tests execute but do not check. `mutation.yml` mutates every package on each pull request that touches Go code and weekly; the full run takes under a minute on a 32-CPU machine with `--workers 4`. Run it locally with:
 
 ```shell
-gremlins unleash --workers 2 --timeout-coefficient 10 .
+go install github.com/nao1215/gomagi/cmd/gomagi@latest
+gomagi run --workers 4 ./...
 ```
 
 | Date | Killed | Lived | Not covered | Timed out | Efficacy (killed / (killed + lived)) |
 |---|---|---|---|---|---|
-| 2026-11-19 | 644 | 138 | 108 | 9 | 82.35% |
+| 2026-11-19, gremlins v0.6.0 | 644 | 138 | 108 | 9 | 82.35% |
+| 2026-12-01, gomagi v0.1.0 | 673 | 211 | 62 | 9 | 76.13% |
 
 The efficacy is a record, not a gate. Some lived mutants are equivalent (a boundary change on a length that is never equal to the limit), so the number is not expected to reach 100%.
 
