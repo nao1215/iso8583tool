@@ -68,7 +68,7 @@ scenarios:
   - name: reads from stdin for a Slack-safe pipe
     steps:
       - fixture:
-          file: msg.hex
+          path: msg.hex
           content: "3031303037323343343738303238433138323034303030303030303030303030303030303136343131313131313131313131313131313130303030303030303030303030353030303036303431323334353631323334353631323334353630363034323931323539393930353130303132303030303334343131313131313131313131313131314432393132323031313233343536373839305245463132333435363738395445524D494430314D45524348414E54303030303030313032364C4F59414C54593D4F46467C494E5354414C4C4D454E543D3030333932313332820239008407A0000000031010950580000080009A032606049C01005F2A0203929F02060000000050009F03060000000000009F0902008C9F100706011203A0B0C09F1A0203929F1E0854455354313233349F260811223344556677889F2701809F3303E0F8C89F34031F03029F3501229F360200349F3704112233449F4104000000013032374F5244455249443D3030303132337C4348414E4E454C3D45434F4D"
       - run:
           command: "iso8583tool redact -"
@@ -82,7 +82,7 @@ scenarios:
   - name: masks a PAN embedded in a free-form private field (F63)
     steps:
       - fixture:
-          file: p63.json
+          path: p63.json
           content: '{"mti":"0110","fields":{"11":"123456","39":"00","63":"PAN=4111111111111111"}}'
       - run:
           command: "iso8583tool convert p63.json --to hex --output p63.hex"
@@ -96,7 +96,7 @@ scenarios:
   - name: auto-detected input encoding redacts a raw binary capture without --encoding
     steps:
       - fixture:
-          file: message.bin
+          path: message.bin
           base64: "AQBwBAAAAAAAABBAGSSZmZmZmTJzJwAAAAAROCIE"
       - run:
           command: "iso8583tool redact message.bin --spec spec87bcd-starter"
@@ -108,7 +108,7 @@ scenarios:
   - name: auto-detected input encoding still masks the PAN in a raw binary capture
     steps:
       - fixture:
-          file: message.bin
+          path: message.bin
           base64: "AQBwBAAAAAAAABBAGSSZmZmZmTJzJwAAAAAROCIE"
       - run:
           command: "iso8583tool redact message.bin --spec spec87bcd-starter"

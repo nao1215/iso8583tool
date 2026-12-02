@@ -77,7 +77,7 @@ scenarios:
     services: *mock_2byte
     steps:
       - fixture:
-          file: msg.hex
+          path: msg.hex
           base64: MzAzODMwMzAzMDMyMzMzODMwMzEzMDMwMzAzMDM4MzEzMDMwMzAzMDMwMzQzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzNjMwMzQzMTM2MzEzNjMxMzYzNjM1MzQzMzMyMzEzMTM2MzEzNjMxMzYzMDM2MzAzNDMwMzAzMTU0NDU1MjRENEU0NTU0MzEzMDMxMzU0ODQ1NDE1MjU0NDI0NTQxNTQzRDQyNDE1MzQ1NDkzMzMwMzE=
       - run:
           command: "iso8583tool send ${addr} - --framing 2byte-binary"

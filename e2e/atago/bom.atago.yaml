@@ -13,7 +13,7 @@ scenarios:
   - name: auto-detects BOM-prefixed JSON as a document to pack
     steps:
       - fixture: &bom_json
-          file: bom.json
+          path: bom.json
           base64: 77u/eyJtdGkiOiIwMTAwIiwiZmllbGRzIjp7IjExIjoiMTIzNDU2In19
       - run:
           command: iso8583tool convert bom.json
@@ -37,7 +37,7 @@ scenarios:
   - name: views a BOM-prefixed hex file
     steps:
       - fixture: &bom_hex
-          file: bom.hex
+          path: bom.hex
           base64: 77u/MzAzMTMxMzAzNzMyMzMzODMwMzAzMDMwMzA0NTQzMzEzODMyMzAzMjMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzEzNjM0MzEzMTMxMzEzMTMxMzEzMTMxMzEzMTMxMzEzMTMxMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDMwMzAzMDM1MzAzMDMwMzAzNjMwMzQzMTMyMzMzNDM1MzYzMTMyMzMzNDM1MzYzMTMyMzMzNDM1MzczMDM2MzAzNDUyNDU0NjMxMzIzMzM0MzUzNjM3MzgzOTQxMzEzMjMzMzQzNTMwMzA1NDQ1NTI0RDQ5NDQzMDMxNEQ0NTUyNDM0ODQxNEU1NDMwMzAzMDMwMzAzMDMxMzAzMjMxNDE1MDUwNTI0RjU2NDU0NDNENTk3QzQyNDE0QzQxNEU0MzQ1M0Q0RTQxMzMzOTMyMzAzMjM3NzEwNjExMjIzMzQ0NTU2NjcyMDNBQUJCQ0M4QTAyMzAzMDkxMDhBMUIyQzNENEU1RjYwNzA4MzAzMTM1NEU0NTU0NTc0RjUyNEI1NDUyNDE0MzQ1M0Q0RjRCCg==
       - run:
           command: iso8583tool view bom.hex --no-color

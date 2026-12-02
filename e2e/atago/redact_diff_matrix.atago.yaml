@@ -420,7 +420,7 @@ scenarios:
   - name: redact reads a fixture file via sandboxed stdin
     steps:
       - fixture:
-          file: msg.hex
+          path: msg.hex
           content: "303130303430323030303030303030303030303030303030303030303030303030303030313634313131313131313131313131313131313233343536"
       - run:
           command: "iso8583tool redact - --format json"
@@ -476,7 +476,7 @@ scenarios:
   - name: redact masks a PAN embedded in the private field 63
     steps:
       - fixture:
-          file: p63.json
+          path: p63.json
           content: '{"mti":"0110","fields":{"11":"123456","39":"00","63":"PAN=4111111111111111"}}'
       - run:
           command: "iso8583tool convert p63.json --to hex --output p63.hex"
@@ -567,7 +567,7 @@ scenarios:
   - name: diff of identical crafted messages reports no differences
     steps:
       - fixture:
-          file: id.json
+          path: id.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - run:
           command: "iso8583tool convert id.json --to hex --output id.hex"
@@ -593,10 +593,10 @@ scenarios:
   - name: diff reports a changed field with both old and new values
     steps:
       - fixture:
-          file: ca.json
+          path: ca.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: cb.json
+          path: cb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert ca.json --to hex --output ca.hex"
@@ -615,10 +615,10 @@ scenarios:
   - name: diff json labels a changed field with kind changed
     steps:
       - fixture:
-          file: ca.json
+          path: ca.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: cb.json
+          path: cb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert ca.json --to hex --output ca.hex"
@@ -634,10 +634,10 @@ scenarios:
   - name: diff json records the changed field path
     steps:
       - fixture:
-          file: ca.json
+          path: ca.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: cb.json
+          path: cb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert ca.json --to hex --output ca.hex"
@@ -653,10 +653,10 @@ scenarios:
   - name: diff json carries the changed before value
     steps:
       - fixture:
-          file: ca.json
+          path: ca.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: cb.json
+          path: cb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert ca.json --to hex --output ca.hex"
@@ -672,10 +672,10 @@ scenarios:
   - name: diff reports an added field present only on the after side
     steps:
       - fixture:
-          file: aa.json
+          path: aa.json
           content: '{"mti":"0100","fields":{"11":"123456"}}'
       - fixture:
-          file: ab.json
+          path: ab.json
           content: '{"mti":"0100","fields":{"11":"123456","42":"MERCHANT0000001"}}'
       - run:
           command: "iso8583tool convert aa.json --to hex --output aa.hex"
@@ -693,10 +693,10 @@ scenarios:
   - name: diff json labels an added field with kind added
     steps:
       - fixture:
-          file: aa.json
+          path: aa.json
           content: '{"mti":"0100","fields":{"11":"123456"}}'
       - fixture:
-          file: ab.json
+          path: ab.json
           content: '{"mti":"0100","fields":{"11":"123456","42":"MERCHANT0000001"}}'
       - run:
           command: "iso8583tool convert aa.json --to hex --output aa.hex"
@@ -712,10 +712,10 @@ scenarios:
   - name: diff reports a removed field present only on the before side
     steps:
       - fixture:
-          file: ra.json
+          path: ra.json
           content: '{"mti":"0100","fields":{"11":"123456","41":"TERMID01"}}'
       - fixture:
-          file: rb.json
+          path: rb.json
           content: '{"mti":"0100","fields":{"11":"123456"}}'
       - run:
           command: "iso8583tool convert ra.json --to hex --output ra.hex"
@@ -733,10 +733,10 @@ scenarios:
   - name: diff json labels a removed field with kind removed
     steps:
       - fixture:
-          file: ra.json
+          path: ra.json
           content: '{"mti":"0100","fields":{"11":"123456","41":"TERMID01"}}'
       - fixture:
-          file: rb.json
+          path: rb.json
           content: '{"mti":"0100","fields":{"11":"123456"}}'
       - run:
           command: "iso8583tool convert ra.json --to hex --output ra.hex"
@@ -752,10 +752,10 @@ scenarios:
   - name: diff labels an MTI change with the MTI heading not a Field heading
     steps:
       - fixture:
-          file: ma.json
+          path: ma.json
           content: '{"mti":"0100","fields":{"11":"123456"}}'
       - fixture:
-          file: mb.json
+          path: mb.json
           content: '{"mti":"0110","fields":{"11":"123456"}}'
       - run:
           command: "iso8583tool convert ma.json --to hex --output ma.hex"
@@ -774,10 +774,10 @@ scenarios:
   - name: diff json records the MTI change under the mti path
     steps:
       - fixture:
-          file: ma.json
+          path: ma.json
           content: '{"mti":"0100","fields":{"11":"123456"}}'
       - fixture:
-          file: mb.json
+          path: mb.json
           content: '{"mti":"0110","fields":{"11":"123456"}}'
       - run:
           command: "iso8583tool convert ma.json --to hex --output ma.hex"
@@ -793,10 +793,10 @@ scenarios:
   - name: diff reports every kind together in one comparison
     steps:
       - fixture:
-          file: xa.json
+          path: xa.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000","41":"TERMID01"}}'
       - fixture:
-          file: xb.json
+          path: xb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999","42":"MERCHANT0000001"}}'
       - run:
           command: "iso8583tool convert xa.json --to hex --output xa.hex"
@@ -815,10 +815,10 @@ scenarios:
   - name: diff json exposes the third change of a multi-change comparison
     steps:
       - fixture:
-          file: xa.json
+          path: xa.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000","41":"TERMID01"}}'
       - fixture:
-          file: xb.json
+          path: xb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999","42":"MERCHANT0000001"}}'
       - run:
           command: "iso8583tool convert xa.json --to hex --output xa.hex"
@@ -837,10 +837,10 @@ scenarios:
   - name: diff detects a change inside a nested EMV tag path
     steps:
       - fixture:
-          file: ta.json
+          path: ta.json
           content: '{"mti":"0100","fields":{"11":"123456"},"binary_fields":{"55.9F02":"000000005000"}}'
       - fixture:
-          file: tb.json
+          path: tb.json
           content: '{"mti":"0100","fields":{"11":"123456"},"binary_fields":{"55.9F02":"000000009999"}}'
       - run:
           command: "iso8583tool convert ta.json --to hex --output ta.hex"
@@ -856,10 +856,10 @@ scenarios:
   - name: diff json records the nested EMV tag path
     steps:
       - fixture:
-          file: ta.json
+          path: ta.json
           content: '{"mti":"0100","fields":{"11":"123456"},"binary_fields":{"55.9F02":"000000005000"}}'
       - fixture:
-          file: tb.json
+          path: tb.json
           content: '{"mti":"0100","fields":{"11":"123456"},"binary_fields":{"55.9F02":"000000009999"}}'
       - run:
           command: "iso8583tool convert ta.json --to hex --output ta.hex"
@@ -878,10 +878,10 @@ scenarios:
   - name: diff --filter scopes the comparison to a field subtree
     steps:
       - fixture:
-          file: fa.json
+          path: fa.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"},"binary_fields":{"55.9F02":"000000005000"}}'
       - fixture:
-          file: fb.json
+          path: fb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"},"binary_fields":{"55.9F02":"000000009999"}}'
       - run:
           command: "iso8583tool convert fa.json --to hex --output fa.hex"
@@ -900,10 +900,10 @@ scenarios:
   - name: diff --filter mti isolates the MTI change from field changes
     steps:
       - fixture:
-          file: fa.json
+          path: fa.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: fb.json
+          path: fb.json
           content: '{"mti":"0110","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert fa.json --to hex --output fa.hex"
@@ -922,10 +922,10 @@ scenarios:
   - name: diff --filter on an absent field reports no field matched
     steps:
       - fixture:
-          file: ca.json
+          path: ca.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: cb.json
+          path: cb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert ca.json --to hex --output ca.hex"
@@ -941,10 +941,10 @@ scenarios:
   - name: diff json lists an unmatched filter under missing_filters
     steps:
       - fixture:
-          file: ca.json
+          path: ca.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: cb.json
+          path: cb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert ca.json --to hex --output ca.hex"
@@ -960,10 +960,10 @@ scenarios:
   - name: diff notes only the absent filter when another filter matches
     steps:
       - fixture:
-          file: ca.json
+          path: ca.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: cb.json
+          path: cb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert ca.json --to hex --output ca.hex"
@@ -1041,10 +1041,10 @@ scenarios:
   - name: diff reads the after side from inline stdin
     steps:
       - fixture:
-          file: sa.json
+          path: sa.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: sb.json
+          path: sb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert sa.json --to hex --output sa.hex"
@@ -1062,10 +1062,10 @@ scenarios:
   - name: diff reads the before side from inline stdin
     steps:
       - fixture:
-          file: sa.json
+          path: sa.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: sb.json
+          path: sb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert sa.json --to hex --output sa.hex"
@@ -1098,10 +1098,10 @@ scenarios:
   - name: diff defaults to the text format
     steps:
       - fixture:
-          file: ca.json
+          path: ca.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: cb.json
+          path: cb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert ca.json --to hex --output ca.hex"
@@ -1117,10 +1117,10 @@ scenarios:
   - name: diff json output is parseable and exposes a changes array
     steps:
       - fixture:
-          file: ca.json
+          path: ca.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: cb.json
+          path: cb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert ca.json --to hex --output ca.hex"
@@ -1148,10 +1148,10 @@ scenarios:
   - name: diff masks a changed PAN by default
     steps:
       - fixture:
-          file: pa.json
+          path: pa.json
           content: '{"mti":"0100","fields":{"11":"123456","2":"4111111111111111"}}'
       - fixture:
-          file: pb.json
+          path: pb.json
           content: '{"mti":"0100","fields":{"11":"123456","2":"4222222222222222"}}'
       - run:
           command: "iso8583tool convert pa.json --to hex --output pa.hex"
@@ -1170,10 +1170,10 @@ scenarios:
   - name: diff --unsafe reveals the changed PAN in the clear
     steps:
       - fixture:
-          file: pa.json
+          path: pa.json
           content: '{"mti":"0100","fields":{"11":"123456","2":"4111111111111111"}}'
       - fixture:
-          file: pb.json
+          path: pb.json
           content: '{"mti":"0100","fields":{"11":"123456","2":"4222222222222222"}}'
       - run:
           command: "iso8583tool convert pa.json --to hex --output pa.hex"
@@ -1189,10 +1189,10 @@ scenarios:
   - name: diff json masks the changed PAN before value by default
     steps:
       - fixture:
-          file: pa.json
+          path: pa.json
           content: '{"mti":"0100","fields":{"11":"123456","2":"4111111111111111"}}'
       - fixture:
-          file: pb.json
+          path: pb.json
           content: '{"mti":"0100","fields":{"11":"123456","2":"4222222222222222"}}'
       - run:
           command: "iso8583tool convert pa.json --to hex --output pa.hex"
@@ -1208,10 +1208,10 @@ scenarios:
   - name: diff json --unsafe exposes the raw PAN before value
     steps:
       - fixture:
-          file: pa.json
+          path: pa.json
           content: '{"mti":"0100","fields":{"11":"123456","2":"4111111111111111"}}'
       - fixture:
-          file: pb.json
+          path: pb.json
           content: '{"mti":"0100","fields":{"11":"123456","2":"4222222222222222"}}'
       - run:
           command: "iso8583tool convert pa.json --to hex --output pa.hex"
@@ -1227,10 +1227,10 @@ scenarios:
   - name: diff masks a changed EMV cryptogram tag by default
     steps:
       - fixture:
-          file: qa.json
+          path: qa.json
           content: '{"mti":"0100","fields":{"11":"123456"},"binary_fields":{"55.9F6B":"4111111111111111D29122011234567890"}}'
       - fixture:
-          file: qb.json
+          path: qb.json
           content: '{"mti":"0100","fields":{"11":"123456"},"binary_fields":{"55.9F6B":"4222222222222222D29122011234567890"}}'
       - run:
           command: "iso8583tool convert qa.json --to hex --output qa.hex"
@@ -1246,10 +1246,10 @@ scenarios:
   - name: diff --unsafe reveals a changed track-equivalent tag
     steps:
       - fixture:
-          file: qa.json
+          path: qa.json
           content: '{"mti":"0100","fields":{"11":"123456"},"binary_fields":{"55.9F6B":"4111111111111111D29122011234567890"}}'
       - fixture:
-          file: qb.json
+          path: qb.json
           content: '{"mti":"0100","fields":{"11":"123456"},"binary_fields":{"55.9F6B":"4222222222222222D29122011234567890"}}'
       - run:
           command: "iso8583tool convert qa.json --to hex --output qa.hex"
@@ -1268,7 +1268,7 @@ scenarios:
   - name: diff gives a friendly cannot-unpack error on a broken after side
     steps:
       - fixture:
-          file: gb.txt
+          path: gb.txt
           content: "FFFFFFFFFFFFFFFF"
       - run:
           command: "iso8583tool diff ${env:ISO_EXAMPLES}/basei/0100-auth-request.hex gb.txt"
@@ -1280,7 +1280,7 @@ scenarios:
   - name: diff never surfaces the raw decode-content error on a broken side
     steps:
       - fixture:
-          file: gb.txt
+          path: gb.txt
           content: "FFFFFFFFFFFFFFFF"
       - run:
           command: "iso8583tool diff ${env:ISO_EXAMPLES}/basei/0100-auth-request.hex gb.txt"
@@ -1292,7 +1292,7 @@ scenarios:
   - name: diff gives a friendly cannot-unpack error on a broken before side
     steps:
       - fixture:
-          file: ga.txt
+          path: ga.txt
           content: "FFFFFFFFFFFFFFFF"
       - run:
           command: "iso8583tool diff ga.txt ${env:ISO_EXAMPLES}/basei/0100-auth-request.hex"
@@ -1307,10 +1307,10 @@ scenarios:
   - name: diff A B shows the changed value flowing old to new
     steps:
       - fixture:
-          file: da.json
+          path: da.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: db.json
+          path: db.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert da.json --to hex --output da.hex"
@@ -1328,10 +1328,10 @@ scenarios:
   - name: diff B A reverses the changed direction of the same pair
     steps:
       - fixture:
-          file: da.json
+          path: da.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: db.json
+          path: db.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert da.json --to hex --output da.hex"
@@ -1349,10 +1349,10 @@ scenarios:
   - name: diff A B added becomes removed under diff B A
     steps:
       - fixture:
-          file: ea.json
+          path: ea.json
           content: '{"mti":"0100","fields":{"11":"123456"}}'
       - fixture:
-          file: eb.json
+          path: eb.json
           content: '{"mti":"0100","fields":{"11":"123456","42":"MERCHANT0000001"}}'
       - run:
           command: "iso8583tool convert ea.json --to hex --output ea.hex"
@@ -1374,7 +1374,7 @@ scenarios:
   - name: diff of a message against itself is empty in both directions
     steps:
       - fixture:
-          file: ha.json
+          path: ha.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - run:
           command: "iso8583tool convert ha.json --to hex --output ha.hex"
@@ -1391,10 +1391,10 @@ scenarios:
   - name: diff with color always emits an ANSI escape byte
     steps:
       - fixture:
-          file: ca.json
+          path: ca.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: cb.json
+          path: cb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert ca.json --to hex --output ca.hex"
@@ -1410,10 +1410,10 @@ scenarios:
   - name: diff with color never emits no ANSI escape byte
     steps:
       - fixture:
-          file: ca.json
+          path: ca.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: cb.json
+          path: cb.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert ca.json --to hex --output ca.hex"

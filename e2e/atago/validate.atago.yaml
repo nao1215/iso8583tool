@@ -70,7 +70,7 @@ scenarios:
     steps:
       # A 0110 carrying only a STAN unpacks, but is not a well-formed response.
       - fixture:
-          file: hollow.json
+          path: hollow.json
           content: '{"mti":"0110","fields":{"11":"123456"}}'
       - run:
           command: "iso8583tool convert hollow.json --to hex --output hollow.hex"
@@ -89,7 +89,7 @@ scenarios:
       # A message whose only decoded entry is the MTI must not print an empty
       # "Decoded Fields:" section (the MTI is shown on its own line above).
       - fixture:
-          file: mti0500.json
+          path: mti0500.json
           content: '{"mti":"0500","fields":{"11":"123456"}}'
       - run:
           command: "iso8583tool convert mti0500.json --to hex --output mti0500.hex"

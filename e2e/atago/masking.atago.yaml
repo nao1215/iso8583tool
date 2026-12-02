@@ -14,7 +14,7 @@ scenarios:
   - name: does not mask a non-PAN business identifier
     steps:
       - fixture:
-          file: doc.json
+          path: doc.json
           content: '{"mti":"0110","fields":{"11":"123456","39":"00","63":"ORDER_ID=1234567890123|TOKEN=ABC"}}'
       - run:
           command: "iso8583tool convert doc.json --to hex --output m.hex"
@@ -28,7 +28,7 @@ scenarios:
   - name: masks a dash-separated PAN
     steps:
       - fixture:
-          file: doc.json
+          path: doc.json
           content: '{"mti":"0110","fields":{"11":"123456","39":"00","63":"PAN=4111-1111-1111-1111"}}'
       - run:
           command: "iso8583tool convert doc.json --to hex --output m.hex"
@@ -42,7 +42,7 @@ scenarios:
   - name: masks a space-separated PAN
     steps:
       - fixture:
-          file: doc.json
+          path: doc.json
           content: '{"mti":"0110","fields":{"11":"123456","39":"00","63":"PAN=4111 1111 1111 1111"}}'
       - run:
           command: "iso8583tool convert doc.json --to hex --output m.hex"
@@ -56,7 +56,7 @@ scenarios:
   - name: masks a PAN embedded in a non-private free-form field
     steps:
       - fixture:
-          file: doc.json
+          path: doc.json
           content: '{"mti":"0110","fields":{"11":"123456","39":"00","44":"PAN=4111111111111111"}}'
       - run:
           command: "iso8583tool convert doc.json --to hex --output m.hex"
@@ -70,7 +70,7 @@ scenarios:
   - name: masks the extended PAN field 34
     steps:
       - fixture:
-          file: doc.json
+          path: doc.json
           content: '{"mti":"0100","fields":{"11":"123456","34":"411111111111111111111111"}}'
       - run:
           command: "iso8583tool convert doc.json --to hex --output m.hex"
@@ -84,7 +84,7 @@ scenarios:
   - name: does not mask the country code field 20
     steps:
       - fixture:
-          file: doc.json
+          path: doc.json
           content: '{"mti":"0100","fields":{"11":"123456","20":"840"}}'
       - run:
           command: "iso8583tool convert doc.json --to hex --output m.hex"
@@ -98,10 +98,10 @@ scenarios:
   - name: shows the raw field 20 change in diff
     steps:
       - fixture:
-          file: a.json
+          path: a.json
           content: '{"mti":"0100","fields":{"11":"123456","20":"840"}}'
       - fixture:
-          file: b.json
+          path: b.json
           content: '{"mti":"0100","fields":{"11":"123456","20":"392"}}'
       - run:
           command: "iso8583tool convert a.json --to hex --output a.hex"
@@ -119,7 +119,7 @@ scenarios:
   - name: masks a whole free-form track, not just its PAN
     steps:
       - fixture:
-          file: doc.json
+          path: doc.json
           content: '{"mti":"0110","fields":{"11":"123456","39":"00","63":"TRACK2=4111111111111111D29122011234567890"}}'
       - run:
           command: "iso8583tool convert doc.json --to hex --output m.hex"
@@ -133,7 +133,7 @@ scenarios:
   - name: masks an underscore-labeled PAN (card_no)
     steps:
       - fixture:
-          file: doc.json
+          path: doc.json
           content: '{"mti":"0110","fields":{"11":"123456","39":"00","63":"card_no=4222222222222222"}}'
       - run:
           command: "iso8583tool convert doc.json --to hex --output m.hex"
@@ -147,7 +147,7 @@ scenarios:
   - name: masks a spaced-label PAN (card number)
     steps:
       - fixture:
-          file: doc.json
+          path: doc.json
           content: '{"mti":"0110","fields":{"11":"123456","39":"00","63":"card number=4222222222222222"}}'
       - run:
           command: "iso8583tool convert doc.json --to hex --output m.hex"
@@ -161,7 +161,7 @@ scenarios:
   - name: a custom positional composite with a PAN-numbered subfield does not mask subfield 48.2 with the top-level PAN rule
     steps:
       - fixture:
-          file: spec.json
+          path: spec.json
           content: |
             {
               "name": "F48 positional",
@@ -180,7 +180,7 @@ scenarios:
               }
             }
       - fixture:
-          file: msg.json
+          path: msg.json
           content: '{"mti":"0100","fields":{"11":"123456","48.1":"ABC","48.2":"DE"}}'
       - run:
           command: "iso8583tool convert msg.json --to hex --spec spec.json --output msg.hex"

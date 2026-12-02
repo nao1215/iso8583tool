@@ -122,7 +122,7 @@ scenarios:
   - name: raw binary + packed BCD - views a kanmu-like raw message with the packed-BCD starter preset
     steps:
       - fixture:
-          file: message.bin
+          path: message.bin
           base64: "AQBwBAAAAAAAABBAGSSZmZmZmTJzJwAAAAAROCIE"
       - run:
           command: iso8583tool view message.bin --encoding raw --spec spec87bcd-starter
@@ -138,7 +138,7 @@ scenarios:
   - name: private-field safety - masks a PAN embedded in a free-form private field by default
     steps:
       - fixture: &pan63
-          file: pan63.json
+          path: pan63.json
           content: '{"mti":"0110","fields":{"11":"123456","39":"00","63":"PAN=4111111111111111"}}'
       - run:
           command: "iso8583tool convert pan63.json --to hex --output pan63.hex"
