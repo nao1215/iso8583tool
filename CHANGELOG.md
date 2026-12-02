@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Mutation testing runs with gomagi instead of gremlins and mutates every package on every pull request that touches Go code, in under a minute.
-- The E2E suite runs with atago v0.31.0, and the specs name fixture files with `path:` instead of the deprecated `file:`.
+- The E2E suite runs with atago v0.31.0, and the specs name fixture files with `path:` instead of the deprecated `file:`. The developer tool installation and bootstrap install hint also pin atago to v0.31.0.
 
 ## [0.9.0] - 2026-11-19
 
