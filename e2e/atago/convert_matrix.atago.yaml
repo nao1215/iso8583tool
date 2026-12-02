@@ -268,7 +268,7 @@ scenarios:
   - name: --raw packs an inline JSON document to hex
     steps:
       - fixture:
-          file: doc.json
+          path: doc.json
           base64: eyJtdGkiOiIwMTAwIiwiZmllbGRzIjp7IjExIjoiMDAwMDAxIn19
       - run:
           command: "iso8583tool convert doc.json --to hex"
@@ -298,7 +298,7 @@ scenarios:
   - name: --raw with inline JSON auto-detects the pack direction
     steps:
       - fixture:
-          file: doc.json
+          path: doc.json
           base64: eyJtdGkiOiIwODAwIiwiZmllbGRzIjp7IjExIjoiMDAwMDAxIiwiNzAiOiIzMDEifX0=
       - run:
           command: "iso8583tool convert doc.json"
@@ -664,7 +664,7 @@ scenarios:
   - name: --encoding raw unpacks a packed-BCD raw capture
     steps:
       - fixture:
-          file: message.bin
+          path: message.bin
           base64: AQBwBAAAAAAAABBAGSSZmZmZmTJzJwAAAAAROCIE
       - run:
           command: "iso8583tool convert message.bin --encoding raw --spec spec87bcd-starter"
@@ -676,7 +676,7 @@ scenarios:
   - name: --encoding auto detects a raw packed-BCD capture
     steps:
       - fixture:
-          file: message.bin
+          path: message.bin
           base64: AQBwBAAAAAAAABBAGSSZmZmZmTJzJwAAAAAROCIE
       - run:
           command: "iso8583tool convert message.bin --encoding auto --spec spec87bcd-starter"
@@ -688,7 +688,7 @@ scenarios:
   - name: default encoding detects a raw packed-BCD capture
     steps:
       - fixture:
-          file: message.bin
+          path: message.bin
           base64: AQBwBAAAAAAAABBAGSSZmZmZmTJzJwAAAAAROCIE
       - run:
           command: "iso8583tool convert message.bin --spec spec87bcd-starter"

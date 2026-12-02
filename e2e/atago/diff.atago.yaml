@@ -15,10 +15,10 @@ scenarios:
   - name: reports changed fields in text form
     steps:
       - fixture:
-          file: before.json
+          path: before.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: after.json
+          path: after.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert before.json --to hex --output before.hex"
@@ -37,10 +37,10 @@ scenarios:
   - name: emits jq-compatible JSON
     steps:
       - fixture:
-          file: before.json
+          path: before.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: after.json
+          path: after.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert before.json --to hex --output before.hex"
@@ -65,10 +65,10 @@ scenarios:
   - name: filters to a field subtree
     steps:
       - fixture:
-          file: before.json
+          path: before.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"},"binary_fields":{"55.9F02":"000000005000"}}'
       - fixture:
-          file: after.json
+          path: after.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"},"binary_fields":{"55.9F02":"000000009999"}}'
       - run:
           command: "iso8583tool convert before.json --to hex --output before.hex"
@@ -87,10 +87,10 @@ scenarios:
   - name: reads one side from stdin
     steps:
       - fixture:
-          file: before.json
+          path: before.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000005000"}}'
       - fixture:
-          file: after.json
+          path: after.json
           content: '{"mti":"0100","fields":{"11":"123456","4":"000000009999"}}'
       - run:
           command: "iso8583tool convert before.json --to hex --output before.hex"
@@ -144,10 +144,10 @@ scenarios:
   - name: private-field safety - masks an embedded PAN by default
     steps:
       - fixture:
-          file: pa.json
+          path: pa.json
           content: '{"mti":"0110","fields":{"11":"123456","39":"00","63":"PAN=4111111111111111"}}'
       - fixture:
-          file: pb.json
+          path: pb.json
           content: '{"mti":"0110","fields":{"11":"123456","39":"00","63":"PAN=4222222222222222"}}'
       - run:
           command: "iso8583tool convert pa.json --to hex --output pa.hex"
@@ -163,10 +163,10 @@ scenarios:
   - name: private-field safety - reveals the embedded PAN with --unsafe
     steps:
       - fixture:
-          file: pa.json
+          path: pa.json
           content: '{"mti":"0110","fields":{"11":"123456","39":"00","63":"PAN=4111111111111111"}}'
       - fixture:
-          file: pb.json
+          path: pb.json
           content: '{"mti":"0110","fields":{"11":"123456","39":"00","63":"PAN=4222222222222222"}}'
       - run:
           command: "iso8583tool convert pa.json --to hex --output pa.hex"

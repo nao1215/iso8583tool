@@ -79,7 +79,7 @@ scenarios:
   - name: fails to pack a document with no mti
     steps:
       - fixture:
-          file: nomti.json
+          path: nomti.json
           content: '{"fields":{}}'
       - run:
           command: "iso8583tool convert nomti.json --to hex"
@@ -91,7 +91,7 @@ scenarios:
   - name: fails to pack a document with an invalid TLV tag
     steps:
       - fixture:
-          file: badtlv.json
+          path: badtlv.json
           content: '{"mti":"0100","binary_fields":{"55.ZZ":"00"}}'
       - run:
           command: "iso8583tool convert badtlv.json --to hex"

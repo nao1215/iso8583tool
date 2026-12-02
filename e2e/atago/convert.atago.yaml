@@ -184,7 +184,7 @@ scenarios:
   - name: is stable through raw -> json -> raw with the packed-BCD starter preset
     steps:
       - fixture:
-          file: message.bin
+          path: message.bin
           base64: AQBwBAAAAAAAABBAGSSZmZmZmTJzJwAAAAAROCIE
       - run:
           command: "iso8583tool convert message.bin --encoding raw --spec spec87bcd-starter --output doc.json"
