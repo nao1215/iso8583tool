@@ -45,6 +45,16 @@ iso8583tool view examples/basei/0110-auth-response.hex --format json | jq '.fiel
 go install github.com/nao1215/iso8583tool@latest
 ```
 
+On Windows, install it with [Scoop](https://scoop.sh) from the [nao1215 bucket](https://github.com/nao1215/scoop-bucket):
+
+```shell
+scoop bucket add nao1215 https://github.com/nao1215/scoop-bucket
+```
+
+```shell
+scoop install iso8583tool
+```
+
 Or build from a clone:
 
 ```shell
